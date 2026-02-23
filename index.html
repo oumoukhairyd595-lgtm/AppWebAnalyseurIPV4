@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyseur IPv4 & Calculateur de Sous-Réseaux</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <h1>🔍 Analyseur IPv4 & Calculateur de Sous-Réseaux</h1>
+                <button id="themeToggle" class="theme-toggle" aria-label="Basculer le mode sombre">
+                    <span class="theme-icon">🌙</span>
+                    <span class="theme-text">Mode sombre</span>
+                </button>
+            </div>
+            <p class="subtitle">Outil pédagogique interactif pour l'analyse et la configuration des réseaux IPv4</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section 1: Analyseur d'Adresse IPv4 - Mode interactif -->
+        <section class="card" id="analyzer">
+            <h2>📊 1. Analyseur d'Adresse IPv4 <span class="badge interactif">Mode interactif</span></h2>
+            <div class="input-group">
+                <label for="ipAddress">Adresse IPv4 :</label>
+                <input type="text" id="ipAddress" placeholder="Ex: 192.168.1.15" class="ip-input" autocomplete="off">
+                <div id="ipError" class="error-message"></div>
+            </div>
+            <div id="ipResults" class="results-grid">
+                <!-- Les résultats s'afficheront automatiquement pendant la saisie -->
+            </div>
+            <div id="ipExplanation" class="explanation-box">
+                <!-- Messages pédagogiques -->
+            </div>
+        </section>
+
+        <!-- Section 2: Calculateur de Sous-Réseaux avec animation pédagogique -->
+        <section class="card" id="subnet-calculator">
+            <h2>🧮 2. Calculateur de Sous-Réseaux <span class="badge pedagogique">Pédagogique</span></h2>
+            <div class="subnet-calculator">
+                <div class="input-group">
+                    <label for="networkAddress">Adresse réseau :</label>
+                    <input type="text" id="networkAddress" placeholder="Ex: 192.168.1.0">
+                </div>
+                <div class="input-group">
+                    <label for="maskInput">Masque :</label>
+                    <div class="mask-input-group">
+                        <input type="text" id="maskCIDR" placeholder="/24" class="mask-cidr">
+                        <span>ou</span>
+                        <input type="text" id="maskDecimal" placeholder="255.255.255.0" class="mask-decimal">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="calculationType">Type de calcul :</label>
+                    <select id="calculationType">
+                        <option value="subnets">Nombre de sous-réseaux</option>
+                        <option value="hosts">Nombre d'hôtes requis</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="subnetValue">Valeur :</label>
+                    <input type="number" id="subnetValue" min="1" value="4">
+                </div>
+                <button id="calculateSubnets" class="btn-primary">Calculer les sous-réseaux</button>
+                <div id="subnetError" class="error-message"></div>
+            </div>
+            
+            <!-- Animation pédagogique -->
+            <div id="pedagogicalAnimation" class="pedagogical-box hidden">
+                <h3>📚 Étapes du calcul</h3>
+                <div id="animationSteps" class="animation-steps">
+                    <!-- Les étapes s'afficheront ici -->
+                </div>
+            </div>
+            
+            <!-- Tableau complet des sous-réseaux -->
+            <div id="subnetResults" class="results-container">
+                <!-- Le tableau des sous-réseaux sera affiché ici -->
+            </div>
+        </section>
+
+        <!-- Section 3: Vérificateur de Configuration Réseau Avancé -->
+        <section class="card" id="config-verifier">
+            <h2>✅ 3. Vérificateur de Configuration Réseau <span class="badge avance">Avancé</span></h2>
+            <div class="config-verifier">
+                <div class="input-group">
+                    <label for="hostIp">IP de l'hôte :</label>
+                    <input type="text" id="hostIp" placeholder="Ex: 192.168.1.10">
+                </div>
+                <div class="input-group">
+                    <label for="hostMask">Masque :</label>
+                    <input type="text" id="hostMask" placeholder="Ex: 255.255.255.0">
+                </div>
+                <div class="input-group">
+                    <label for="gateway">Passerelle par défaut :</label>
+                    <input type="text" id="gateway" placeholder="Ex: 192.168.1.1">
+                </div>
+                <button id="verifyConfig" class="btn-primary">Vérifier la configuration</button>
+                <div id="configError" class="error-message"></div>
+            </div>
+            <div id="configResults" class="results-container">
+                <!-- Les résultats de la vérification avancée seront affichés ici -->
+            </div>
+        </section>
+
+        <!-- Section 4: Visualisation Binaire -->
+        <section class="card" id="binary-visualizer">
+            <h2>💻 4. Visualisation Binaire</h2>
+            <div class="binary-visualizer">
+                <div class="input-group">
+                    <label for="binaryIp">Adresse IP :</label>
+                    <input type="text" id="binaryIp" placeholder="Ex: 192.168.1.15">
+                </div>
+                <div class="input-group">
+                    <label for="binaryMask">Masque :</label>
+                    <input type="text" id="binaryMask" placeholder="Ex: 255.255.255.0">
+                </div>
+                <button id="visualizeBinary" class="btn-primary">Visualiser en binaire</button>
+            </div>
+            <div id="binaryResults" class="binary-results">
+                <!-- Les résultats binaires seront affichés ici -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 Analyseur IPv4 & Calculateur de Sous-Réseaux - Outil pédagogique interactif</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
